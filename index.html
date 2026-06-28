@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rawjatul Fateha Nusrat — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #FAF6F0;
+      --blush:   #F2E4DA;
+      --rose:    #C4785A;
+      --deep:    #3B2A22;
+      --muted:   #8A6F63;
+      --line:    #E2D4CB;
+      --white:   #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--deep);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250,246,240,0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5vw;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--deep);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 100px 10vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%; right: -5%;
+      width: 55vw; height: 75vh;
+      background: radial-gradient(ellipse at 70% 30%, #F5DDD0 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.4rem;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--deep);
+      margin-bottom: 1.5rem;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      box-shadow: 0 2px 12px rgba(196,120,90,0.08);
+    }
+    .hero-pill span { color: var(--rose); font-size: 0.65rem; }
+    .hero-age-tag {
+      position: absolute;
+      bottom: 60px; right: 10vw;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      font-weight: 300;
+      color: var(--blush);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 80px 10vw; }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--rose);
+      opacity: 0.4;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--deep);
+      margin-bottom: 3rem;
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--white); }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .edu-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .edu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(196,120,90,0.12);
+    }
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose), #E8A688);
+    }
+    .edu-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rose);
+      background: rgba(196,120,90,0.1);
+      border-radius: 100px;
+      padding: 0.25rem 0.75rem;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .edu-level {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--deep);
+    }
+    .edu-school {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .edu-result {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.3rem;
+    }
+    .edu-gpa {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--rose);
+      line-height: 1;
+    }
+    .edu-gpa-denom {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .edu-current {
+      background: linear-gradient(135deg, #3B2A22 0%, #5C3D2E 100%);
+      color: var(--cream);
+      border-color: transparent;
+    }
+    .edu-current::before {
+      background: linear-gradient(90deg, #E8A688, var(--rose));
+    }
+    .edu-current .edu-badge {
+      background: rgba(250,246,240,0.15);
+      color: #F2C9A8;
+    }
+    .edu-current .edu-level { color: var(--white); }
+    .edu-current .edu-school { color: rgba(250,246,240,0.65); }
+    .edu-current .edu-gpa { color: #F2C9A8; }
+    .edu-current .edu-gpa-denom { color: rgba(250,246,240,0.5); }
+    .fresher-note {
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      color: rgba(250,246,240,0.6);
+      font-style: italic;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--cream); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.8rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .skill-item:hover {
+      border-color: var(--rose);
+      transform: translateY(-3px);
+    }
+    .skill-icon {
+      width: 42px; height: 42px;
+      background: rgba(196,120,90,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .skill-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--deep);
+    }
+    .skill-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── WORK ── */
+    #experience { background: var(--white); }
+    .exp-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 2.5rem;
+      border: 1.5px dashed var(--line);
+      border-radius: 16px;
+      max-width: 480px;
+    }
+    .exp-empty-icon { font-size: 2rem; }
+    .exp-empty-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--deep);
+    }
+    .exp-empty-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .exp-tag {
+      background: rgba(196,120,90,0.1);
+      color: var(--rose);
+      font-size: 0.75rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 10vw;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--deep);
+    }
+    .footer-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+    .hero-name    { animation: fadeUp 0.7s 0.1s ease both; }
+    .hero-sub     { animation: fadeUp 0.7s 0.2s ease both; }
+    .hero-pill    { animation: fadeUp 0.7s 0.3s ease both; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 0 5vw; }
+      .nav-links { display: none; }
+      section { padding: 60px 5vw; }
+      .hero { padding: 100px 5vw 60px; }
+      .hero-age-tag { font-size: 5rem; bottom: 30px; right: 5vw; }
+      footer { padding: 2.5rem 5vw; flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">R. F. Nusrat</a>
+    <ul class="nav-links">
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="hero-eyebrow">Portfolio · Bangladesh</p>
+    <h1 class="hero-name">
+      Rawjatul Fateha<br><em>Nusrat</em>
+    </h1>
+    <p class="hero-sub">
+      BBA fresher at Green University of Bangladesh — curious, consistent, and ready to grow through every opportunity ahead.
+    </p>
+    <div class="hero-pill">
+      <span>●</span> Open to opportunities &amp; internships
+    </div>
+    <div class="hero-age-tag">19</div>
+  </header>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+
+      <!-- Current -->
+      <div class="edu-card edu-current">
+        <span class="edu-badge">Current · 2024–Present</span>
+        <div class="edu-level">BBA</div>
+        <div class="edu-school">Green University of Bangladesh<br>Department of Business Administration</div>
+        <div class="edu-result">
+          <span class="edu-gpa">Fresher</span>
+        </div>
+        <p class="fresher-note">Just beginning the journey — eager and ready.</p>
+      </div>
+
+      <!-- HSC -->
+      <div class="edu-card">
+        <span class="edu-badge">HSC · Completed</span>
+        <div class="edu-level">Higher Secondary</div>
+        <div class="edu-school">Shamsul Haque Khan School and College</div>
+        <div class="edu-result">
+          <span class="edu-gpa">4.92</span>
+          <span class="edu-gpa-denom">&thinsp;/ 5.00</span>
+        </div>
+      </div>
+
+      <!-- SSC -->
+      <div class="edu-card">
+        <span class="edu-badge">SSC · Completed</span>
+        <div class="edu-level">Secondary School</div>
+        <div class="edu-school">Siddhirganj Rebotti Mohon Pilot School and College</div>
+        <div class="edu-result">
+          <span class="edu-gpa">4.44</span>
+          <span class="edu-gpa-denom">&thinsp;/ 5.00</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">What I Bring</p>
+    <h2 class="section-title">Core Skills</h2>
+    <div class="skills-grid">
+
+      <div class="skill-item">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Efficiency</div>
+        <div class="skill-desc">Getting things done the right way, without wasting time or effort — focused and purposeful in every task.</div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-icon">🌿</div>
+        <div class="skill-name">Adaptability</div>
+        <div class="skill-desc">Comfortable in changing environments and new challenges — quick to learn and adjust without losing momentum.</div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-name">Consistency</div>
+        <div class="skill-desc">Reliable and steady — showing up with the same dedication and effort regardless of the size of the task.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Professional Journey</p>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="exp-empty">
+      <div class="exp-empty-icon">🌱</div>
+      <div class="exp-empty-title">The journey is just starting.</div>
+      <p class="exp-empty-text">
+        No professional experience yet — and that's perfectly okay. Every expert was once a beginner. This space will fill with meaningful work soon.
+      </p>
+      <span class="exp-tag">Fresher · Available for internships</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">Rawjatul Fateha Nusrat</span>
+    <span class="footer-note">BBA Student · Green University of Bangladesh · 2026</span>
+  </footer>
+
+</body>
+</html>
